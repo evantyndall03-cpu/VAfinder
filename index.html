@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VAfinder — Your Time Is Worth More</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #000000;
+  --card: #111111;
+  --card-border: rgba(255,255,255,0.1);
+  --white: #FFFFFF;
+  --dim: rgba(255,255,255,0.55);
+  --faint: rgba(255,255,255,0.08);
+  --faint-border: rgba(255,255,255,0.06);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Outfit', -apple-system, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.label {
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.4rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--faint-border);
+  transition: all 0.3s ease;
+}
+.nav.scrolled { padding: 1rem 3rem; }
+.nav-logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem; font-weight: 600;
+  color: var(--white); text-decoration: none;
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.nav-logo span { font-weight: 300; }
+.nav-links { display: flex; gap: 2.5rem; align-items: center; }
+.nav-link {
+  text-decoration: none; color: var(--dim);
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-link:hover { color: var(--white); }
+.nav-cta {
+  background: var(--white); color: var(--black);
+  padding: 0.65rem 2rem; border-radius: 100px;
+  text-decoration: none; font-weight: 600; font-size: 0.72rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: all 0.3s ease;
+  border: 1px solid var(--white);
+}
+.nav-cta:hover { background: transparent; color: var(--white); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  padding: 10rem 3rem 8rem;
+  text-align: center;
+  position: relative;
+}
+.hero-content { max-width: 750px; }
+.hero-overline {
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 2.5rem;
+  animation: fadeIn 0.8s ease both;
+}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.2rem, 6vw, 5rem);
+  line-height: 1.05; font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  animation: fadeIn 0.8s ease 0.15s both;
+}
+.hero h1 em { font-style: italic; }
+.hero-sub {
+  font-size: 1.1rem; color: var(--dim);
+  max-width: 520px; margin: 0 auto 3rem;
+  font-weight: 300; line-height: 1.8;
+  animation: fadeIn 0.8s ease 0.3s both;
+}
+.hero-cta {
+  display: inline-block;
+  background: var(--white); color: var(--black);
+  padding: 1rem 3rem; border-radius: 100px;
+  text-decoration: none; font-weight: 600; font-size: 0.8rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  transition: all 0.3s ease;
+  border: 1px solid var(--white);
+  animation: fadeIn 0.8s ease 0.45s both;
+}
+.hero-cta:hover { background: transparent; color: var(--white); }
+.hero-pills {
+  display: flex; justify-content: center; gap: 2rem;
+  margin-top: 4rem; flex-wrap: wrap;
+  animation: fadeIn 0.8s ease 0.6s both;
+}
+.hero-pill {
+  font-size: 0.72rem; color: var(--dim);
+  letter-spacing: 0.06em;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.hero-pill::before {
+  content: ''; width: 5px; height: 5px;
+  border: 1px solid var(--dim); border-radius: 50%;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── DIVIDER ─── */
+.divider {
+  height: 1px; max-width: 1100px; margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--faint-border), transparent);
+}
+
+/* ─── TRUST BAR ─── */
+.trust {
+  padding: 5rem 3rem;
+  text-align: center;
+}
+.trust-items {
+  display: flex; justify-content: center; align-items: center;
+  gap: 3rem; flex-wrap: wrap;
+}
+.trust-item { text-align: center; }
+.trust-fig {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem; font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+.trust-desc { font-size: 0.72rem; color: var(--dim); letter-spacing: 0.06em; }
+.trust-sep { width: 1px; height: 40px; background: var(--faint); }
+.trust-note {
+  font-size: 0.68rem; color: var(--dim);
+  margin-top: 2rem; font-style: italic;
+}
+
+/* ─── PAIN ─── */
+.pain { padding: 7rem 3rem; }
+.pain-header { text-align: center; margin-bottom: 4rem; }
+.pain-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400; line-height: 1.2;
+}
+.pain-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+}
+.pain-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px; padding: 2.5rem 2rem;
+  transition: all 0.3s;
+}
+.pain-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+.pain-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.8rem; }
+.pain-card p { font-size: 0.85rem; color: var(--dim); line-height: 1.7; font-weight: 300; }
+
+/* ─── SERVICES ─── */
+.services { padding: 7rem 3rem; }
+.services-header { text-align: center; margin-bottom: 4rem; }
+.services-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400; line-height: 1.2; margin-bottom: 1rem;
+}
+.services-header p { color: var(--dim); max-width: 480px; margin: 0 auto; font-weight: 300; }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+}
+.service-item {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: all 0.3s;
+}
+.service-item:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-4px); }
+.service-item h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.5rem; }
+.service-item p { font-size: 0.82rem; color: var(--dim); line-height: 1.7; font-weight: 300; }
+
+/* ─── HOW ─── */
+.how { padding: 7rem 3rem; }
+.how-header { text-align: center; margin-bottom: 4rem; }
+.how-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+}
+.how-steps {
+  max-width: 800px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 0;
+}
+.how-step {
+  display: flex; gap: 2rem; align-items: flex-start;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--faint);
+}
+.how-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem; font-weight: 600;
+  color: rgba(255,255,255,0.15);
+  line-height: 1; min-width: 50px;
+}
+.how-step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+.how-step p { font-size: 0.85rem; color: var(--dim); font-weight: 300; }
+
+/* ─── VETTING ─── */
+.vetting { padding: 7rem 3rem; }
+.vetting-header { text-align: center; margin-bottom: 4rem; }
+.vetting-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400; margin-bottom: 1rem;
+}
+.vetting-header p { color: var(--dim); max-width: 460px; margin: 0 auto; font-weight: 300; }
+.vetting-grid {
+  max-width: 800px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+}
+.vet-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px; padding: 2rem;
+  transition: all 0.3s;
+}
+.vet-card:hover { border-color: rgba(255,255,255,0.2); }
+.vet-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 600;
+  color: rgba(255,255,255,0.15); margin-bottom: 0.8rem;
+}
+.vet-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+.vet-card p { font-size: 0.82rem; color: var(--dim); line-height: 1.6; font-weight: 300; }
+
+/* ─── PLANS ─── */
+.plans { padding: 7rem 3rem; }
+.plans-header { text-align: center; margin-bottom: 4rem; }
+.plans-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400; margin-bottom: 1rem;
+}
+.plans-header p { color: var(--dim); max-width: 420px; margin: 0 auto; font-weight: 300; }
+.plans-grid {
+  max-width: 800px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+}
+.plan-card {
+  background: var(--card);
+  border: 1px dashed var(--card-border);
+  border-radius: 16px; padding: 3rem 2.5rem;
+  display: flex; flex-direction: column;
+  transition: all 0.3s;
+}
+.plan-card:hover { border-color: rgba(255,255,255,0.25); }
+.plan-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem; font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+.plan-hours { font-size: 0.75rem; color: var(--dim); margin-bottom: 2rem; letter-spacing: 0.04em; }
+.plan-section-label {
+  font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--dim); margin-bottom: 1rem;
+}
+.plan-features { list-style: none; margin-bottom: 2.5rem; flex-grow: 1; }
+.plan-features li {
+  font-size: 0.85rem; padding: 0.5rem 0;
+  display: flex; align-items: center; gap: 0.8rem;
+  color: var(--white); font-weight: 400;
+  border-bottom: 1px solid var(--faint);
+}
+.plan-features li:last-child { border-bottom: none; }
+.plan-features li::before {
+  content: ''; width: 5px; height: 5px;
+  background: var(--white); border-radius: 50;
+  flex-shrink: 0;
+}
+.plan-cta {
+  display: block; text-align: center;
+  background: var(--white); color: var(--black);
+  padding: 0.9rem; border-radius: 100px;
+  text-decoration: none; font-weight: 600; font-size: 0.75rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: all 0.3s;
+  border: 1px solid var(--white);
+}
+.plan-cta:hover { background: transparent; color: var(--white); }
+.plans-note {
+  text-align: center; margin-top: 2rem;
+  font-size: 0.78rem; color: var(--dim); font-weight: 300;
+}
+
+/* ─── GUARANTEE ─── */
+.guarantee { padding: 4rem 3rem; }
+.guarantee-inner {
+  max-width: 800px; margin: 0 auto;
+  border: 1px solid var(--card-border);
+  border-radius: 16px; padding: 3rem;
+  text-align: center;
+  transition: all 0.3s;
+}
+.guarantee-inner:hover { border-color: rgba(255,255,255,0.2); }
+.guarantee-inner h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem; font-weight: 400;
+  margin-bottom: 1rem;
+}
+.guarantee-inner p { font-size: 0.88rem; color: var(--dim); max-width: 550px; margin: 0 auto; font-weight: 300; line-height: 1.8; }
+
+/* ─── SUPPORT ─── */
+.support { padding: 3rem 3rem 7rem; }
+.support-grid {
+  max-width: 800px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+}
+.support-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px; padding: 2rem;
+  text-align: center;
+}
+.support-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+.support-card p { font-size: 0.82rem; color: var(--dim); font-weight: 300; line-height: 1.6; }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials { padding: 7rem 3rem; }
+.testimonials-header { text-align: center; margin-bottom: 4rem; }
+.testimonials-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+}
+.testimonials-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.testimonial {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px; padding: 2.5rem 2rem;
+}
+.testimonial blockquote {
+  font-size: 0.9rem; line-height: 1.8;
+  margin-bottom: 1.5rem; font-weight: 300;
+  font-style: italic; color: rgba(255,255,255,0.8);
+}
+.t-author { display: flex; align-items: center; gap: 0.75rem; }
+.t-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--card-border);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 0.7rem; color: var(--dim);
+}
+.t-name { font-weight: 600; font-size: 0.82rem; }
+.t-role { font-size: 0.72rem; color: var(--dim); }
+
+/* ─── FOR YOU ─── */
+.for-you { padding: 7rem 3rem; }
+.for-you-header { text-align: center; margin-bottom: 4rem; }
+.for-you-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+}
+.for-you-grid {
+  max-width: 800px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+}
+.for-you-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 12px; padding: 2.5rem;
+}
+.for-you-card.yes { border-color: rgba(255,255,255,0.15); }
+.for-you-card.no { border-color: rgba(255,255,255,0.06); }
+.for-you-card h3 {
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.for-you-card.yes h3 { color: var(--white); }
+.for-you-card.no h3 { color: var(--dim); }
+.for-you-list { list-style: none; }
+.for-you-list li {
+  font-size: 0.88rem; padding: 0.6rem 0;
+  display: flex; align-items: flex-start; gap: 0.8rem;
+  border-bottom: 1px solid var(--faint);
+  font-weight: 300;
+}
+.for-you-list li:last-child { border-bottom: none; }
+.for-you-card.yes .for-you-list li::before {
+  content: ''; width: 6px; height: 6px; margin-top: 7px;
+  background: var(--white); border-radius: 50%;
+  flex-shrink: 0;
+}
+.for-you-card.no .for-you-list li {
+  color: var(--dim);
+}
+.for-you-card.no .for-you-list li::before {
+  content: ''; width: 8px; height: 1px; margin-top: 10px;
+  background: rgba(255,255,255,0.2);
+  flex-shrink: 0;
+}
+
+/* ─── FORM PROOF ─── */
+.form-proof {
+  max-width: 550px; margin: 0 auto 1.5rem;
+  text-align: center;
+  padding: 1.5rem;
+  border: 1px solid var(--faint);
+  border-radius: 12px;
+}
+.form-proof blockquote {
+  font-size: 0.82rem; font-style: italic;
+  color: rgba(255,255,255,0.6); font-weight: 300;
+  line-height: 1.7; margin-bottom: 0.5rem;
+}
+.form-proof cite {
+  font-size: 0.72rem; color: rgba(255,255,255,0.3);
+  font-style: normal;
+}
+
+/* ─── FAQ ─── */
+.faq { padding: 7rem 3rem; }
+.faq-header { text-align: center; margin-bottom: 4rem; }
+.faq-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 400;
+}
+.faq-list { max-width: 700px; margin: 0 auto; }
+.faq-item { border-bottom: 1px solid var(--faint); }
+.faq-q {
+  font-weight: 500; font-size: 0.92rem;
+  cursor: pointer; display: flex;
+  justify-content: space-between; align-items: center;
+  padding: 1.5rem 0; gap: 1rem;
+  user-select: none; transition: color 0.2s;
+}
+.faq-q:hover { color: rgba(255,255,255,0.8); }
+.faq-q::after {
+  content: ''; width: 8px; height: 8px;
+  border-right: 1.5px solid var(--dim);
+  border-bottom: 1.5px solid var(--dim);
+  transform: rotate(45deg); flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.faq-item.open .faq-q::after { transform: rotate(-135deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s ease;
+  font-size: 0.85rem; color: var(--dim); line-height: 1.8; font-weight: 300;
+}
+.faq-item.open .faq-a { max-height: 300px; padding-bottom: 1.5rem; }
+
+/* ─── CTA ─── */
+.cta-section { padding: 7rem 3rem; text-align: center; }
+.cta-section h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400; margin-bottom: 1rem;
+}
+.cta-section h2 em { font-style: italic; }
+.cta-section > p {
+  color: var(--dim); font-size: 1rem;
+  margin-bottom: 3rem; max-width: 440px;
+  margin-left: auto; margin-right: auto; font-weight: 300;
+}
+.form-container {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  max-width: 550px; margin: 0 auto;
+}
+
+/* ─── FORM ─── */
+.builtin-form { width: 100%; }
+.form-row { margin-bottom: 1.2rem; }
+.form-row label {
+  display: block; font-size: 0.75rem; font-weight: 500;
+  margin-bottom: 0.5rem; color: var(--dim);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.form-row input, .form-row select, .form-row textarea {
+  width: 100%; padding: 0.9rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--faint);
+  border-radius: 8px; color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.88rem; font-weight: 300;
+  transition: border-color 0.2s;
+}
+.form-row input::placeholder, .form-row textarea::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+  outline: none; border-color: rgba(255,255,255,0.3);
+}
+.form-row select option { background: var(--card); color: var(--white); }
+.form-row textarea { resize: vertical; min-height: 80px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-submit {
+  width: 100%; padding: 1rem;
+  background: var(--white); color: var(--black);
+  border: 1px solid var(--white); border-radius: 100px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.3s;
+  margin-top: 0.5rem;
+}
+.form-submit:hover { background: transparent; color: var(--white); }
+.form-footer {
+  text-align: center; margin-top: 1rem;
+  font-size: 0.72rem; color: rgba(255,255,255,0.25); font-weight: 300;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  padding: 3rem;
+  border-top: 1px solid var(--faint-border);
+  text-align: center;
+}
+footer p { color: rgba(255,255,255,0.2); font-size: 0.75rem; font-weight: 300; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 8rem 1.5rem 5rem; }
+  .pain-grid, .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .plans-grid, .vetting-grid, .support-grid, .for-you-grid { grid-template-columns: 1fr; }
+  .how-step { flex-direction: column; gap: 0.5rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .trust-items { flex-direction: column; gap: 1.5rem; }
+  .trust-sep { width: 40px; height: 1px; }
+  .hero-pills { flex-direction: column; gap: 0.8rem; }
+  section { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+}
+
+/* ─── REVEAL ─── */
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">VA<span>FINDER</span></a>
+  <div class="nav-links">
+    <a href="#how" class="nav-link">How It Works</a>
+    <a href="#plans" class="nav-link">Plans</a>
+    <a href="#reviews" class="nav-link">Reviews</a>
+  </div>
+  <a href="#get-started" class="nav-cta">Apply Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-overline">By application only</div>
+    <h1>Every hour you spend on admin is an hour your competitor spends <em>growing.</em></h1>
+    <p class="hero-sub">VAfinder places vetted, dedicated virtual assistants with founders who refuse to waste their time on work that doesn't move the needle. We take on a limited number of new clients each month to maintain matching quality.</p>
+    <a href="#get-started" class="hero-cta">Apply Now</a>
+    <div class="hero-pills">
+      <div class="hero-pill">90-day free replacement</div>
+      <div class="hero-pill">Daily WhatsApp access</div>
+      <div class="hero-pill">Limited spots per month</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRUST -->
+<section class="trust reveal">
+  <div class="label">Trusted By</div>
+  <div class="trust-items">
+    <div class="trust-item">
+      <div class="trust-fig">7-Figure</div>
+      <div class="trust-desc">Men's jewellery brand, UK</div>
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <div class="trust-fig">8-Figure</div>
+      <div class="trust-desc">Travel company, Ireland</div>
+    </div>
+  </div>
+  <div class="trust-note">Client names kept confidential under NDA</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PAIN -->
+<section class="pain reveal">
+  <div class="pain-header">
+    <div class="label">Sound Familiar?</div>
+    <h2>You're spending your best hours<br>on work that doesn't need you.</h2>
+  </div>
+  <div class="pain-grid">
+    <div class="pain-card">
+      <h3>Your inbox runs your day</h3>
+      <p>You open your laptop at 8am to "quickly check emails" and by 11am you haven't started any real work. This happens every single day.</p>
+    </div>
+    <div class="pain-card">
+      <h3>You're the bottleneck</h3>
+      <p>Nothing moves without you. Scheduling, invoicing, follow-ups, research. You built this business to have freedom, not to be chained to a laptop doing data entry.</p>
+    </div>
+    <div class="pain-card">
+      <h3>Hiring is a full-time job</h3>
+      <p>You've thought about getting help a hundred times. But posting jobs, screening applicants, training someone from scratch? You don't have the bandwidth for the thing that would give you bandwidth.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHO THIS IS FOR -->
+<section class="for-you reveal">
+  <div class="for-you-header">
+    <div class="label">Is This Right For You?</div>
+    <h2>We're selective about who we work with.</h2>
+  </div>
+  <div class="for-you-grid">
+    <div class="for-you-card yes">
+      <h3>VAfinder is for you if</h3>
+      <ul class="for-you-list">
+        <li>You're doing €10K+/month and still handling admin yourself</li>
+        <li>You've tried hiring before and it didn't stick</li>
+        <li>You need someone reliable, not another project to manage</li>
+        <li>You're ready to delegate and trust the process</li>
+        <li>You value your time more than doing everything yourself</li>
+      </ul>
+    </div>
+    <div class="for-you-card no">
+      <h3>This isn't for you if</h3>
+      <ul class="for-you-list">
+        <li>You're looking for the cheapest VA on Fiverr</li>
+        <li>You need someone for a one-off task or weekend project</li>
+        <li>You're not willing to invest in a proper onboarding process</li>
+        <li>You want to micromanage every detail of every task</li>
+        <li>You're not ready to let go of control</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section class="services reveal">
+  <div class="services-header">
+    <div class="label">What Your VA Can Do</div>
+    <h2>One hire. A dozen problems solved.</h2>
+    <p>Our VAs are trained across multiple disciplines. Additional skills can be added to any plan.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-item">
+      <h3>Admin & Operations</h3>
+      <p>Email management, calendars, travel booking, data entry, and document organization.</p>
+    </div>
+    <div class="service-item">
+      <h3>Social Media</h3>
+      <p>Content scheduling, community management, DM responses, analytics, and hashtag research.</p>
+    </div>
+    <div class="service-item">
+      <h3>Lead Gen & Research</h3>
+      <p>LinkedIn scraping, email list building, lead enrichment, market research, and competitor analysis.</p>
+    </div>
+    <div class="service-item">
+      <h3>Customer Service</h3>
+      <p>Ticket management, live chat, phone support, FAQ updates, and client follow-ups.</p>
+    </div>
+    <div class="service-item">
+      <h3>E-commerce Support</h3>
+      <p>Product listings, inventory, order processing, customer service, and returns management.</p>
+    </div>
+    <div class="service-item">
+      <h3>Email Marketing</h3>
+      <p>Mailchimp setup, campaign management, cold email outreach, newsletters, and list segmentation.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section class="how reveal" id="how">
+  <div class="how-header">
+    <div class="label">How It Works</div>
+    <h2>Your VA in three steps</h2>
+  </div>
+  <div class="how-steps">
+    <div class="how-step">
+      <div class="how-num">01</div>
+      <div>
+        <h3>Apply and tell us what's killing your time</h3>
+        <p>Complete our intake form. Be specific about what's on your plate. The more we know, the sharper the match.</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">02</div>
+      <div>
+        <h3>We hand-pick your VA from our vetted roster</h3>
+        <p>Within 48 hours, we select a VA from our team who fits your exact skill needs, timezone, and working style.</p>
+      </div>
+    </div>
+    <div class="how-step">
+      <div class="how-num">03</div>
+      <div>
+        <h3>Start delegating from day one</h3>
+        <p>Your VA arrives onboarded, trained on your tools, and ready to take work off your plate. You get direct WhatsApp access to our team for anything that comes up.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VETTING -->
+<section class="vetting reveal">
+  <div class="vetting-header">
+    <div class="label">Our Vetting Process</div>
+    <h2>Not just any VA. The right VA.</h2>
+    <p>Every assistant in our pool has passed a multi-step screening before they're ever matched with a client.</p>
+  </div>
+  <div class="vetting-grid">
+    <div class="vet-card">
+      <div class="vet-num">01</div>
+      <h3>Skills assessment</h3>
+      <p>Tools proficiency, communication speed, and accuracy under pressure.</p>
+    </div>
+    <div class="vet-card">
+      <div class="vet-num">02</div>
+      <h3>English communication test</h3>
+      <p>Written and verbal fluency. Your VA will represent your brand.</p>
+    </div>
+    <div class="vet-card">
+      <div class="vet-num">03</div>
+      <h3>Paid trial project</h3>
+      <p>Every VA completes a real-world task. We watch for quality, speed, and initiative.</p>
+    </div>
+    <div class="vet-card">
+      <div class="vet-num">04</div>
+      <h3>Ongoing quality checks</h3>
+      <p>Bi-monthly calls with you ensure your VA is performing and improving.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PLANS -->
+<section class="plans reveal" id="plans">
+  <div class="plans-header">
+    <div class="label">Two Ways To Work With Us</div>
+    <h2>Choose the plan that fits your workload.</h2>
+    <p>We cap new client intake each month to ensure every match gets proper attention. Pricing is discussed on your intro call.</p>
+  </div>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-name">Part-Time</div>
+      <div class="plan-hours">20 hours / week · Monday to Friday</div>
+      <div class="plan-section-label">Includes</div>
+      <ul class="plan-features">
+        <li>Dedicated VA matched to your needs</li>
+        <li>1 core skill covered</li>
+        <li>Daily WhatsApp access to our team</li>
+        <li>2 strategy calls per month</li>
+        <li>90-day free replacement guarantee</li>
+      </ul>
+      <a href="#get-started" class="plan-cta">Apply Now</a>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Full-Time</div>
+      <div class="plan-hours">40 hours / week · Monday to Friday</div>
+      <div class="plan-section-label">Includes</div>
+      <ul class="plan-features">
+        <li>Dedicated full-time VA</li>
+        <li>2 core skills covered</li>
+        <li>Daily WhatsApp access to our team</li>
+        <li>2 strategy calls per month</li>
+        <li>90-day free replacement guarantee</li>
+        <li>Priority matching within 48 hours</li>
+      </ul>
+      <a href="#get-started" class="plan-cta">Apply Now</a>
+    </div>
+  </div>
+  <p class="plans-note">Need your VA to cover more ground? Additional skills can be added to either plan. We'll cover all the details on our call.</p>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee reveal">
+  <div class="guarantee-inner">
+    <h3>90-Day Free Replacement Guarantee</h3>
+    <p>If your VA isn't the right fit within the first 90 days, we replace them at zero extra cost. No questions asked. We handle everything so you don't have to.</p>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="support reveal">
+  <div class="support-grid">
+    <div class="support-card">
+      <h3>Daily WhatsApp Access</h3>
+      <p>Message us anytime. Same-day responses. You're never left wondering.</p>
+    </div>
+    <div class="support-card">
+      <h3>2 Strategy Calls / Month</h3>
+      <p>Review your VA's performance, adjust priorities, and keep everything on track.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal" id="reviews">
+  <div class="testimonials-header">
+    <div class="label">What Clients Say</div>
+    <h2>Real feedback from real clients</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <blockquote>"We brought our VA on board to gather and qualify contacts in a niche B2B market. Within the first month, he'd built a list of 2,000+ verified leads. Collaborative, detail oriented, and completely self-sufficient."</blockquote>
+      <div class="t-author">
+        <div class="t-avatar">SM</div>
+        <div>
+          <div class="t-name">Sam M.</div>
+          <div class="t-role">Managing Director, AEC Industry</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <blockquote>"Our VA set up our entire email collection system across WordPress and WooCommerce. What would have taken me weeks was done in days. Fast, professional, and the communication was flawless."</blockquote>
+      <div class="t-author">
+        <div class="t-avatar">JH</div>
+        <div>
+          <div class="t-name">James H.</div>
+          <div class="t-role">Founder, E-commerce Brand</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <blockquote>"I got back 15+ hours a week immediately. Our VA took over inbox management, client follow-ups, and data entry without missing a beat. Goes above and beyond consistently."</blockquote>
+      <div class="t-author">
+        <div class="t-avatar">RK</div>
+        <div>
+          <div class="t-name">Rachel K.</div>
+          <div class="t-role">Operations Manager, Consulting</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <blockquote>"Precise with instructions, fast to learn new tools, and never drops the ball. I stopped worrying about the details because I knew they were handled."</blockquote>
+      <div class="t-author">
+        <div class="t-avatar">DP</div>
+        <div>
+          <div class="t-name">David P.</div>
+          <div class="t-role">CEO, SaaS Startup</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <blockquote>"Ran a 12-day sprint for our AI webinar launch. 200+ qualified business email registrations delivered. Diligent, sincere, and hit every deadline without chasing."</blockquote>
+      <div class="t-author">
+        <div class="t-avatar">LW</div>
+        <div>
+          <div class="t-name">Laura W.</div>
+          <div class="t-role">Growth Lead, AI Company</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <blockquote>"Professional, collaborative, and committed to quality. Handled our direct response copy and lead gen without needing hand-holding. Felt like an in-house hire from day one."</blockquote>
+      <div class="t-author">
+        <div class="t-avatar">MT</div>
+        <div>
+          <div class="t-name">Mark T.</div>
+          <div class="t-role">Founder, Remote Fitness</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<section class="faq reveal">
+  <div class="faq-header">
+    <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Is there a setup or onboarding fee?</div>
+      <div class="faq-a">There is a one-time implementation fee that covers your VA's onboarding, tool setup, workflow training, and the matching process. We'll walk you through all costs on your intro call.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What counts as a "skill"?</div>
+      <div class="faq-a">A skill is a core area of work: inbox management, social media scheduling, lead generation, customer support, etc. The Part-Time plan includes 1 skill, Full-Time includes 2. Additional skills can be added to either plan.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How does the 90-day replacement guarantee work?</div>
+      <div class="faq-a">If your VA isn't the right fit within the first 90 days, tell us on WhatsApp and we'll match you with a replacement at zero extra cost. We handle the transition completely.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What timezone does my VA work in?</div>
+      <div class="faq-a">We match VAs based on your timezone and working hours. During the intake form, you'll tell us when you need coverage and we'll find someone who fits.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I talk to my VA directly?</div>
+      <div class="faq-a">Absolutely. Your VA works directly with you and becomes part of your daily workflow. We're there as backup support via WhatsApp and our bi-monthly calls.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if I need to scale up?</div>
+      <div class="faq-a">You can upgrade from Part-Time to Full-Time, add skills, or bring on additional VAs at any time. We have a full roster of vetted assistants ready to go.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA + FORM -->
+<section class="cta-section" id="get-started">
+  <h2>The founders who win aren't the ones<br>who work the <em>hardest.</em></h2>
+  <p>They're the ones who know what to delegate. Tell us about your business and we'll match you within 48 hours.</p>
+
+  <div class="form-proof">
+    <blockquote>"Within the first month, he'd built a list of 2,000+ verified leads. Completely self-sufficient."</blockquote>
+    <cite>Sam M., Managing Director</cite>
+  </div>
+
+  <div class="form-container" style="padding:0; background:transparent; border:none; max-width:700px;">
+    <div style="width:100%;height:600px;" data-fillout-id="iHta1vRfwYus" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize></div>
+    <script src="https://server.fillout.com/embed/v1/"></script>
+    <div class="form-footer" style="margin-top:1rem;">Limited spots available. We'll respond within 48 hours.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 VAFINDER. All rights reserved.</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+</script>
+
+</body>
+</html>
